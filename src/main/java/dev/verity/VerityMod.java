@@ -9,6 +9,8 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
 import net.minecraft.entity.SpawnReason;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.Identifier;
@@ -21,13 +23,14 @@ import org.slf4j.LoggerFactory;
 public final class VerityMod implements ModInitializer {
 	public static final String MOD_ID = "verity_night";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+	private static final Identifier VERITY_ID = Identifier.of(MOD_ID, "verity");
 	public static final EntityType<VerityEntity> VERITY = Registry.register(
 			Registries.ENTITY_TYPE,
-			Identifier.of(MOD_ID, "verity"),
+			VERITY_ID,
 			FabricEntityTypeBuilder.create(SpawnGroup.CREATURE, VerityEntity::new)
 					.dimensions(net.minecraft.entity.EntityDimensions.fixed(0.6F, 1.95F))
 					.trackRangeBlocks(10)
-					.build()
+					.build(RegistryKey.of(RegistryKeys.ENTITY_TYPE, VERITY_ID))
 	);
 
 	@Override

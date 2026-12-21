@@ -14,6 +14,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.data.DataTracker;
 import net.minecraft.entity.data.TrackedData;
 import net.minecraft.entity.data.TrackedDataHandlerRegistry;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
@@ -42,13 +43,13 @@ public final class VerityEntity extends PathAwareEntity {
 		this.goalSelector.add(0, new SwimGoal(this));
 		this.goalSelector.add(2, new MeleeAttackGoal(this, 1.15, false));
 		this.goalSelector.add(7, new LookAtEntityGoal(this, PlayerEntity.class, 12.0F));
-		this.targetSelector.add(1, new ActiveTargetGoal<>(
+		this.targetSelector.add(1, new ActiveTargetGoal<PlayerEntity>(
 				this,
 				PlayerEntity.class,
 				10,
 				true,
 				false,
-				player -> this.isTransformed() && isEligiblePlayer(player)
+				player -> this.isTransformed() && !player.isCreative() && !player.isSpectator()
 		));
 	}
 
@@ -102,7 +103,7 @@ public final class VerityEntity extends PathAwareEntity {
 	}
 
 	@Override
-	public boolean tryAttack(Entity target) {
+	public boolean tryAttack(ServerWorld world, Entity target) {
 		return false;
 	}
 
