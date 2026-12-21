@@ -49,7 +49,7 @@ public final class VerityEntity extends PathAwareEntity {
 				10,
 				true,
 				false,
-				target -> this.isTransformed()
+				(target, world) -> this.isTransformed()
 						&& target instanceof PlayerEntity player
 						&& !player.isCreative()
 						&& !player.isSpectator()
